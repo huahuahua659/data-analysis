@@ -1,20 +1,11 @@
-# 虚拟环境（不入库）
+# 虚拟环境（本机 657MB，不入库）
 .venv/
 venv/
 env/
 
-# Python 缓存 / 构建产物
+# Python 缓存
 __pycache__/
 *.py[cod]
-*.egg-info/
-build/
-dist/
-.pytest_cache/
-
-# 日志
-*.log
-
-# Jupyter
 .ipynb_checkpoints/
 
 # 编辑器 / 系统
@@ -22,22 +13,5 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
-
-# 数据不入库：原始数据与清洗产物单文件/总积均超 Gitee 限制，且可由脚本重新生成
-数据分析/data/
-数据分析/clean_data(self)/
-数据分析/data_clean/
-
-# 本地数据备份压缩包
-*.zip
-*.tar.gz
-
-# 编辑器自动备份
-*.bak
 *~
-
-# 本地临时脚本与过程文档（不入库）
-数据分析/数据清晰和规范/clean.py
-数据分析/数据清晰和规范/data_clean.py
-数据分析/数据清晰和规范/提示词.txt
-数据分析/数据清晰和规范/数据清洗日志.md
+*.bak
