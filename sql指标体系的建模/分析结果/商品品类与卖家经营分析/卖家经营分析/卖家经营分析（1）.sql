@@ -1,6 +1,5 @@
 USE olist;
 
-/* ===== 查询 1：卖家全量明细 + 分层（3,095 行，导出用这张） ===== */
 WITH 订单卖家 AS (SELECT DISTINCT 订单ID, 卖家ID FROM 订单商品明细),
 交易 AS (
     SELECT 卖家ID, COUNT(*) 明细行数, COUNT(DISTINCT 订单ID) 订单数,

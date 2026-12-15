@@ -1,4 +1,3 @@
-/* ===== 查询 3：风险卖家排查清单（只算必要字段，90 行） ===== */
 WITH 订单卖家 AS (SELECT DISTINCT 订单ID, 卖家ID FROM 订单商品明细),
 交易 AS (SELECT 卖家ID, COUNT(DISTINCT 订单ID) 订单数, SUM(商品单价) 金额
          FROM 订单商品明细 GROUP BY 卖家ID),

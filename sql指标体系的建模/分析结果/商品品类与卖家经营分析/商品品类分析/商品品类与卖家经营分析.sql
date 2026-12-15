@@ -1,6 +1,5 @@
 USE olist;
 
-/* ===== 查询 1：品类全景（6 项指标合一） ===== */
 WITH 明细 AS (
     SELECT d.订单ID, d.商品ID, d.商品单价, d.运费,
            COALESCE(t.商品分类英文名称, NULLIF(TRIM(p.商品分类名称),''), '未分类') AS 品类
@@ -50,7 +49,6 @@ LEFT JOIN 品类履约 l ON l.品类 = t.品类
 ORDER BY t.商品金额 DESC;
 
 
-/* ===== 查询 2：问题 1 —— 谁的交易金额贡献最大（帕累托） ===== */
 WITH 汇总 AS (
     SELECT COALESCE(t.商品分类英文名称, NULLIF(TRIM(p.商品分类名称),''), '未分类') AS 品类,
            COUNT(*) AS 行数, ROUND(SUM(d.商品单价),2) AS 金额,
@@ -71,7 +69,6 @@ WITH 汇总 AS (
 SELECT * FROM 帕累托 ORDER BY 排名 LIMIT 20;
 
 
-/* ===== 查询 3：问题 2 —— 订单量大但平均价格低 ===== */
 WITH 汇总 AS (
     SELECT COALESCE(t.商品分类英文名称, NULLIF(TRIM(p.商品分类名称),''), '未分类') AS 品类,
            COUNT(*) AS 行数, ROUND(AVG(d.商品单价),2) AS 均价, ROUND(SUM(d.商品单价),2) AS 金额
@@ -93,11 +90,10 @@ SELECT 品类, 行数,
        金额
 FROM 排名
 WHERE 行数排名 <= 20
-  AND 均价 < (SELECT 全站均价*0.8 FROM 基准)     -- 低于全站均价 80%，即“量大价低”
+  AND 均价 < (SELECT 全站均价*0.8 FROM 基准)
 ORDER BY 行数 DESC;
 
 
-/* ===== 查询 4：问题 3 —— 运费占比高的品类 ===== */
 WITH 汇总 AS (
     SELECT COALESCE(t.商品分类英文名称, NULLIF(TRIM(p.商品分类名称),''), '未分类') AS 品类,
            COUNT(*) AS 行数,
@@ -109,11 +105,10 @@ WITH 汇总 AS (
     LEFT JOIN 商品分类翻译 t ON t.商品分类名称 = p.商品分类名称
     GROUP BY 品类
 )
-SELECT * FROM 汇总 WHERE 行数 >= 500     -- 过滤长尾小样本
+SELECT * FROM 汇总 WHERE 行数 >= 500
 ORDER BY 运费占比 DESC LIMIT 10;
 
 
-/* ===== 查询 5：问题 4 —— 客户评价差的品类 ===== */
 WITH 明细 AS (
     SELECT DISTINCT d.订单ID,
            COALESCE(t.商品分类英文名称, NULLIF(TRIM(p.商品分类名称),''), '未分类') AS 品类
@@ -128,5 +123,5 @@ SELECT m.品类, COUNT(*) AS 评价订单数,
        ROUND(100*SUM(r.分数=1)/COUNT(*),2)  AS 一星率
 FROM 明细 m JOIN 评价 r ON r.订单ID = m.订单ID
 GROUP BY m.品类
-HAVING COUNT(*) >= 300      -- 样本门槛，避免小品类极端值
+HAVING COUNT(*) >= 300
 ORDER BY 平均评分 ASC LIMIT 10;

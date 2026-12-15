@@ -1,9 +1,8 @@
 USE olist;
 
-/* ===== 查询 1：提前 / 准时 / 延迟三档 + 准时交付率（主表） ===== */
 WITH 有效交付 AS (
     SELECT 订单ID,
-           DATEDIFF(客户收货时间, 预计送达日期) AS 偏差天数   -- <0 提前，=0 准时，>0 延迟
+           DATEDIFF(客户收货时间, 预计送达日期) AS 偏差天数
     FROM 订单
     WHERE 订单状态 = 'delivered'
       AND 客户收货时间 IS NOT NULL
@@ -22,7 +21,6 @@ SELECT COUNT(*)                                AS 有效交付订单,
 FROM 有效交付;
 
 
-/* ===== 查询 2：提前 / 延迟的具体幅度（看清"提前"是什么量级） ===== */
 WITH 有效交付 AS (
     SELECT DATEDIFF(客户收货时间, 预计送达日期) AS 偏差天数
     FROM 订单
@@ -50,7 +48,6 @@ GROUP BY 偏差档
 ORDER BY 偏差档;
 
 
-/* ===== 查询 3：月度准时交付率——同时报承诺天数，才能判断指标真假 ===== */
 WITH 有效交付 AS (
     SELECT DATE_FORMAT(下单时间,'%Y-%m') AS 月份,
            DATEDIFF(预计送达日期, 下单时间)            AS 承诺天数,
@@ -72,7 +69,6 @@ FROM 有效交付
 GROUP BY 月份 ORDER BY 月份;
 
 
-/* ===== 查询 4：三种考核口径 + 按承诺长度看延迟集中度 ===== */
 WITH 有效交付 AS (
     SELECT DATEDIFF(预计送达日期, 下单时间)          AS 承诺天数,
            DATEDIFF(客户收货时间, 预计送达日期)      AS 偏差天数

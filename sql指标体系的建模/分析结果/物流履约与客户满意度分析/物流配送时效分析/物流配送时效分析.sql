@@ -1,6 +1,5 @@
 USE olist;
 
-/* ===== 查询 1：三段时长总览（均值 / 中位数 / 极值） ===== */
 WITH d AS (
     SELECT TIMESTAMPDIFF(HOUR, 下单时间, 交付承运商时间)/24 AS 下单到交运,
            TIMESTAMPDIFF(HOUR, 交付承运商时间, 客户收货时间)/24 AS 交运到收货,
@@ -8,7 +7,7 @@ WITH d AS (
     FROM 订单
     WHERE 订单状态 = 'delivered'
       AND 客户收货时间 IS NOT NULL AND 交付承运商时间 IS NOT NULL
-      AND 客户收货时间 >= 交付承运商时间      -- 剔除时间倒挂
+      AND 客户收货时间 >= 交付承运商时间
 ),
 w AS (
     SELECT 下单到交运 a1, 交运到收货 a2, 总时长 a3,
@@ -28,7 +27,6 @@ SELECT COUNT(*) AS 样本,
 FROM w;
 
 
-/* ===== 查询 2：按月平均配送时长 ===== */
 WITH d AS (
     SELECT DATE_FORMAT(下单时间, '%Y-%m') AS 月份,
            TIMESTAMPDIFF(HOUR, 下单时间, 交付承运商时间)/24 AS 下单到交运,
@@ -39,7 +37,7 @@ WITH d AS (
     WHERE 订单状态 = 'delivered'
       AND 客户收货时间 IS NOT NULL AND 交付承运商时间 IS NOT NULL
       AND 客户收货时间 >= 交付承运商时间
-      AND 下单时间 >= '2017-01-01' AND 下单时间 < '2018-09-01'   -- 剔除残缺月份
+      AND 下单时间 >= '2017-01-01' AND 下单时间 < '2018-09-01'
 )
 SELECT 月份, COUNT(*) AS 订单数,
        ROUND(AVG(下单到交运),2) AS 下单到交运,
@@ -51,7 +49,6 @@ FROM d
 GROUP BY 月份 ORDER BY 月份;
 
 
-/* ===== 查询 3：总时长分档分布 ===== */
 WITH d AS (
     SELECT TIMESTAMPDIFF(HOUR, 下单时间, 客户收货时间)/24 AS 总时长
     FROM 订单
@@ -71,7 +68,6 @@ FROM d
 GROUP BY 时长档 ORDER BY 时长档;
 
 
-/* ===== 查询 4：超期情况总览 ===== */
 SELECT COUNT(*) AS 已交付订单,
        SUM(DATEDIFF(客户收货时间, 预计送达日期) > 0) AS 超期单,
        ROUND(100*SUM(DATEDIFF(客户收货时间, 预计送达日期) > 0)/COUNT(*),2) AS 超期率,

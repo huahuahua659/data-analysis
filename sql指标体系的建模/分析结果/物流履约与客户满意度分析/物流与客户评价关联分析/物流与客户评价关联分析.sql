@@ -1,13 +1,12 @@
 USE olist;
 
-/* ===== 查询 1：交付情况 × 评价（用户框架表，5 档） ===== */
 WITH 交付 AS (
     SELECT 订单ID, DATEDIFF(客户收货时间, 预计送达日期) AS 偏差
     FROM 订单
     WHERE 订单状态 = 'delivered'
       AND 客户收货时间 IS NOT NULL AND 预计送达日期 IS NOT NULL
 ),
-评价 AS (                                   -- 一单多评价先聚合，防止放大
+评价 AS (
     SELECT 订单ID, AVG(评价分数) AS 分数 FROM 订单评价 GROUP BY 订单ID
 ),
 配 AS (SELECT d.偏差, e.分数 FROM 交付 d JOIN 评价 e ON e.订单ID = d.订单ID),
@@ -29,7 +28,6 @@ SELECT 交付情况, COUNT(*) AS 订单数,
 FROM 分档 GROUP BY 交付情况 ORDER BY 交付情况;
 
 
-/* ===== 查询 2：细分天数档 + 偏差与评分相关系数 ===== */
 WITH 交付 AS (
     SELECT 订单ID, DATEDIFF(客户收货时间, 预计送达日期) AS 偏差
     FROM 订单
@@ -56,7 +54,6 @@ SELECT 偏差档, COUNT(*) AS 订单数, ROUND(AVG(分数),3) AS 平均评分,
        ROUND(100*SUM(分数<=2)/COUNT(*),2) AS 低评分占比
 FROM 分档 GROUP BY 偏差档 ORDER BY 偏差档;
 
--- 偏差天数与评分的 Pearson 相关系数
 WITH 交付 AS (
     SELECT 订单ID, DATEDIFF(客户收货时间, 预计送达日期) AS 偏差
     FROM 订单
@@ -72,7 +69,6 @@ SELECT COUNT(*) AS 样本,
 FROM 配;
 
 
-/* ===== 查询 3：延迟单对低评分的"贡献度"（比比率更能说明量级） ===== */
 WITH 交付 AS (
     SELECT 订单ID, DATEDIFF(客户收货时间, 预计送达日期) AS 偏差
     FROM 订单
@@ -89,7 +85,6 @@ SELECT COUNT(*)                                  AS 有评价订单,
 FROM 配;
 
 
-/* ===== 查询 4：卖家维度——延迟率分组看评价差异 ===== */
 WITH 订单卖家 AS (SELECT DISTINCT 订单ID, 卖家ID FROM 订单商品明细),
 评价 AS (SELECT 订单ID, AVG(评价分数) AS 分数 FROM 订单评价 GROUP BY 订单ID),
 卖家表现 AS (
@@ -109,7 +104,7 @@ WITH 订单卖家 AS (SELECT DISTINCT 订单ID, 卖家ID FROM 订单商品明细
     SELECT 卖家ID, 100*延迟单/NULLIF(交付单,0) AS 延迟率, 平均评分,
            100*低评分数/NULLIF(评价数,0) AS 低评分率, 交付单
     FROM 卖家表现
-    WHERE 交付单 >= 20 AND 评价数 >= 10          -- 样本门槛
+    WHERE 交付单 >= 20 AND 评价数 >= 10
 ),
 分组 AS (
     SELECT CASE WHEN 延迟率 <=  2 THEN '1.延迟率<=2%'
@@ -126,7 +121,6 @@ SELECT 延迟档, COUNT(*) AS 卖家数, SUM(交付单) AS 订单合计,
        ROUND(AVG(低评分率),2) AS 组内平均低评分率
 FROM 分组 GROUP BY 延迟档 ORDER BY 延迟档;
 
--- 卖家层面的延迟率与评分相关性（804 家）
 WITH 订单卖家 AS (SELECT DISTINCT 订单ID, 卖家ID FROM 订单商品明细),
 评价 AS (SELECT 订单ID, AVG(评价分数) AS 分数 FROM 订单评价 GROUP BY 订单ID),
 卖家表现 AS (
@@ -148,7 +142,6 @@ SELECT COUNT(*) AS 卖家数,
 FROM t;
 
 
-/* ===== 查询 5：卖家内部配对——控制"卖家固有水平"后再比一次 ===== */
 WITH 订单卖家 AS (SELECT DISTINCT 订单ID, 卖家ID FROM 订单商品明细),
 评价 AS (SELECT 订单ID, AVG(评价分数) AS 分数 FROM 订单评价 GROUP BY 订单ID),
 配 AS (
@@ -172,7 +165,7 @@ WITH 订单卖家 AS (SELECT DISTINCT 订单ID, 卖家ID FROM 订单商品明细
 配对 AS (
     SELECT 卖家ID, 延迟单均分, 准点单均分, 延迟单均分 - 准点单均分 AS 差值, 延迟单数
     FROM 卖家对比
-    WHERE 延迟单数 >= 10 AND 准点单数 >= 10       -- 同一卖家两侧都够样本
+    WHERE 延迟单数 >= 10 AND 准点单数 >= 10
 )
 SELECT COUNT(*) AS 卖家数, SUM(延迟单数) AS 覆盖延迟单,
        ROUND(AVG(延迟单均分),3) AS 延迟单均分,

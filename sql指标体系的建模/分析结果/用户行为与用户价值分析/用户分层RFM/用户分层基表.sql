@@ -41,7 +41,6 @@ SELECT uid AS 客户唯一ID, 客户城市, 客户所在州, 首购时间, 最�
        END AS 用户分层
 FROM scored;
 
--- 5 张分层表：同一套计算逻辑，只在最后加 WHERE
 CREATE TABLE `高价值用户` AS
 WITH base AS (
     SELECT c.`客户唯一ID` AS uid, c.`客户城市`, c.`客户所在州`,

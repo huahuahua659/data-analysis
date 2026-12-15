@@ -1,6 +1,5 @@
 USE olist;
 
-/* ===== 查询 1：五档价格区间的核心指标 ===== */
 WITH 明细 AS (
     SELECT d.订单ID, d.商品单价, d.运费,
            CASE WHEN d.商品单价 <= 34.90  THEN '1.低价(<=34.9)'
@@ -35,7 +34,6 @@ FROM 交易 t LEFT JOIN 品评 v ON v.价格档 = t.价格档
 ORDER BY t.价格档;
 
 
-/* ===== 查询 2：各价格档的评分分布（看结构，不只看均值） ===== */
 WITH 订单档 AS (
     SELECT DISTINCT 订单ID,
            CASE WHEN 商品单价 <= 34.90  THEN '1.低价(<=34.9)'
@@ -56,7 +54,6 @@ FROM 订单档 d JOIN 评价 e ON e.订单ID = d.订单ID
 GROUP BY d.价格档 ORDER BY d.价格档;
 
 
-/* ===== 查询 3：价格与评分的相关系数（订单级，Pearson） ===== */
 WITH 订单 AS (
     SELECT 订单ID, AVG(商品单价) AS 平均单价,
            SUM(运费)/NULLIF(SUM(商品单价),0) AS 运费比
@@ -76,7 +73,6 @@ SELECT COUNT(*) AS 样本订单,
              / SQRT((COUNT(*)*SUM(x*x) - SUM(x)*SUM(x))
                    *(COUNT(*)*SUM(z*z) - SUM(z)*SUM(z))),4) AS 价格与运费比_r
 FROM 配;
-/* ===== 查询 4：配送时长与评分的相关系数（对照组） ===== */
 WITH 订单 AS (
     SELECT 订单ID, DATEDIFF(客户收货时间, 下单时间) AS 配送天数
     FROM 订单
