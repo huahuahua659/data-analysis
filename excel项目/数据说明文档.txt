@@ -1,0 +1,178 @@
+以下是中文译文（表名、字段名、代码和链接保留原文；HT＝不含税，TTC＝含税）：
+
+---
+
+# DOPHIS — 虚构商业管理数据  
+2026年10月22日版本文档  
+模拟订单期间：2023–2025
+
+## 1. 目的与范围
+
+本数据库模拟一家办公设备和办公用品供应商的活动。它用于学习 Excel、Access、Power Query 和 SQL，也用于创建预填充的演示数据库。
+
+数据为人工生成。客户企业、街道地址、SIRET、销售人员及商业操作均为虚构。城市、邮政编码、省和大区用作地理参照。未使用任何真实客户数据。数据分布不代表法国经济，也不代表 DOPHIS 的真实活动。
+
+状况虚构截止于2025年12月31日。订单日期为2023年至2025年。客户账户虚构创建于2020年至2022年之间。某些预计交货日期延伸至2026年；实际交货和付款不超过2025年12月31日。
+
+五个文件共包含 51,681 条记录（不含表头）：
+- T_clients.csv：500 行，11 个字段。
+- T_produits.csv：150 行，6 个字段。
+- T_commandes.csv：10,000 行，9 个字段。
+- T_lignes_commandes.csv：30,000 行，8 个字段。
+- T_reglements.csv：11,031 行，6 个字段。
+
+## 2. 通用格式
+
+编码：UTF-8 无 BOM。  
+列分隔符：逗号。  
+小数分隔符：点。  
+文本定界符：双引号。  
+行尾：CRLF。  
+第一行：字段名。  
+日期：AAAA-MM-JJ，例如 2025-03-18。  
+货币：欧元（EUR）。  
+缺失值：空字段。
+
+字段 siret、code_postal、reference_produit、numero_commande 和 reference_reglement 必须保持文本格式。departement 字段包含省名，而不是省代码。
+
+价格和成本均为不含税。付款金额为含税。税率值 20 表示 20%，折扣值 5 表示 5%。它们不是小数值 0.20 和 0.05。
+
+下面指示的类型是导入时应使用的类型：CSV 本身不定义目标软件的类型。
+
+## 3. 字段字典
+
+### T_clients.csv — 每个客户账户一行
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| client_id | 整数 | 唯一客户标识；主键。 |
+| raison_sociale | 文本 | 虚构公司名称，附有 FICTIF 字样。 |
+| secteur_activite | 文本 | 分配给客户的行业。 |
+| adresse | 文本 | 虚构的门牌号和街道；城市和邮政编码在单独字段中。 |
+| code_postal | 文本，5 个字符 | 邮政编码；保留前导零。 |
+| ville | 文本 | 分配给虚构客户的城市。 |
+| departement | 文本 | 省名。 |
+| region | 文本 | 大区名。 |
+| date_creation_compte | 日期 | 虚构的客户账户创建日期。 |
+| actif | 文本 | OUI 或 NON；数据库中的账户状态，不表示法律地位。 |
+| siret | 文本，14 位数字 | 为训练创建的虚构号码；保留前导零。 |
+
+文件包含 425 个活跃账户和 75 个非活跃账户。非活跃账户可以有历史订单；它们在 2025 年没有订单。
+
+SIRET 是为复现标识符格式而生成的。它们不来自 Sirene 目录，也未在该目录中核验。它们不能证明某个机构存在，不应用于行政查询。任何偶然的对应都没有意义。
+
+### T_produits.csv — 每个产品参考一行
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| reference_produit | 文本 | 唯一产品参考，例如 PAP-001；主键。 |
+| designation | 文本 | 产品名称及其版本。 |
+| categorie | 文本 | 产品类别。 |
+| prix_achat_ht | 小数，2 位小数 | 参考不含税采购单价，欧元。 |
+| prix_vente_ht | 小数，2 位小数 | 参考不含税销售单价，欧元。 |
+| taux_tva | 小数 | 增值税率，百分比；本版本为 20。 |
+
+10 个类别为：文具（Papeterie）、归档（Classement）、书写（Écriture）、办公配件（Accessoires de bureau）、计算机外设（Périphériques informatiques）、连接线材（Connectique）、办公家具（Mobilier de bureau）、人体工学（Ergonomie）、包装与运输（Emballage et expédition）、办公室清洁维护（Entretien du bureau）。
+
+### T_commandes.csv — 每笔订单一行
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| commande_id | 整数 | 唯一订单标识；主键。 |
+| numero_commande | 文本 | 可读订单号，例如 CMD-2023-00001。 |
+| client_id | 整数 | 订单客户；引用 T_clients.client_id。 |
+| date_commande | 日期 | 下单日期。 |
+| date_livraison_prevue | 日期 | 预计交货日期，可能晚于截止日期。 |
+| date_livraison_reelle | 日期或空 | 实际交货日期；订单未交货时为空。 |
+| commercial | 文本 | 负责该订单的销售人员的虚构姓名。 |
+| canal_vente | 文本 | 电子邮件、电话或网站。 |
+| statut_commande | 文本 | 已交付、已取消、准备中或已登记。 |
+
+分布：2023 年 2,800 笔订单，2024 年 3,300 笔，2025 年 3,900 笔。  
+状态描述的是订单，而不是其付款状态。
+
+### T_lignes_commandes.csv — 订单中出现的每个产品一行
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| ligne_commande_id | 整数 | 唯一行标识；主键。 |
+| commande_id | 整数 | 相关订单；引用 T_commandes.commande_id。 |
+| reference_produit | 文本 | 相关产品；引用 T_produits.reference_produit。 |
+| quantite | 整数 | 订购单位数。 |
+| prix_unitaire_ht | 小数，2 位小数 | 折扣前不含税单位销售价，欧元，为模拟操作时点的价格。 |
+| remise_pourcentage | 小数 | 销售价格折扣：0、5、10 或 15%。 |
+| taux_tva | 小数 | 该行增值税率，百分比；本版本为 20。 |
+| cout_unitaire_ht | 小数，2 位小数 | 本次操作采用的单位不含税成本，欧元。 |
+
+每笔订单有 1 至 5 行。同一产品参考在一笔订单中只出现一次。各行的历史价格和成本可能与产品目录不同。
+
+### T_reglements.csv — 每笔付款一行
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| reglement_id | 整数 | 唯一付款标识；主键。 |
+| commande_id | 整数 | 被付款订单；引用 T_commandes.commande_id。 |
+| date_reglement | 日期 | 付款日期。 |
+| montant_reglement | 小数，2 位小数 | 收到的含税金额，欧元。 |
+| mode_reglement | 文本 | 银行转账、银行卡或支票。 |
+| reference_reglement | 文本 | 付款参考，例如 REG-2023-000001。 |
+
+一笔订单可以有零笔、一笔或两笔付款。某些订单截至截止日期仍为部分付款或未付款。已取消订单没有任何付款。
+
+## 4. 键与关系
+
+T_clients.client_id：一个客户可以在 T_commandes.client_id 中有多笔订单。  
+T_commandes.commande_id：一笔订单可以在 T_lignes_commandes.commande_id 中有多行。  
+T_produits.reference_produit：一个产品可以出现在 T_lignes_commandes.reference_produit 的多行中。  
+T_commandes.commande_id：一笔订单可以在 T_reglements.commande_id 中有多笔付款。
+
+关联字段在相互关联的表中具有相同类型。不存在 produit_id 字段：产品键是 reference_produit。
+
+## 5. 金额约定
+
+订单总额不存储：可根据行计算。
+
+每行：
+- 净 HT 金额 = quantite × prix_unitaire_ht × (1 − remise_pourcentage / 100)，四舍五入到欧分。
+- 增值税 = 四舍五入后的净 HT 金额 × taux_tva / 100，四舍五入到欧分。
+- 含税金额 = 四舍五入后的净 HT 金额 + 四舍五入后的增值税。
+
+每笔订单：
+- 含税总额 = 其各行含税金额之和。
+- 已付总额 = 与该订单关联的 montant_reglement 之和。
+- 余额 = 含税总额 − 已付总额，适用于未取消订单。
+
+四舍五入到最接近的欧分；对于正数金额，半欧分向上舍入。货币计算应使用小数类型。
+
+已取消订单的行保留在文件中以保留明细。在计算实际销售时排除它们。为比较销售与付款，应分别按订单汇总行和付款，然后再核对总额：直接连接两张表可能使行数倍增。
+
+## 6. 导入
+
+在电子表格中，使用文本/CSV 文件导入功能，然后选择 UTF-8 和逗号作为分隔符。加载数据前检查预览。
+
+在自动转换前强制 siret 和 code_postal 为文本，以保留前导零。同样将产品参考、订单号和付款参考保留为文本。不要将 actif 转换为数字：其值为 OUI 和 NON。
+
+如果软件要求小数逗号，请设置数字导入以识别点号小数。在 Power Query 中，如有需要，仅对数值列使用适合点号小数的区域设置（例如英语（美国））进行类型转换。日期必须按年-月-日顺序解释。
+
+在 Access 或 SQL 数据库中，将五个 CSV 导入五个独立表。分配指定的主键并保留现有标识符。然后创建上述四个关系。
+
+## 7. 生成与验证
+
+数据由程序按照虚构商业场景生成。它们并非通过提取真实客户文件或真实会计数据获得。未引入任何故意错误。
+
+对本版本执行的检查涵盖字段名称和数量、键的唯一性、表间引用是否存在、日期顺序，以及付款金额与订单的对应关系。这些检查旨在提供一个可直接复用于学习的数据库。
+
+## 8. 生产者、许可证与联系方式
+
+生产者：DOPHIS  
+网站：https://www.dophis.fr/  
+数据和文档版本：2026年10月22日。  
+许可证：开放许可证 / Open Licence 2.0（Etalab）。  
+参考文本：https://github.com/etalab/licence-ouverte/blob/master/LO.md
+
+在符合本许可证条件的情况下，允许再利用，包括用于商业目的。请注明 DOPHIS 为来源，并注明所使用版本的最后更新日期。
+
+示例注明：  
+DOPHIS — 用于 Excel 和 Access 的虚构商业管理数据（2023–2025），2026年10月22日版本，开放许可证2.0。
+
+如有问题或需要报告，请使用 data.gouv.fr 上该数据集的讨论区。

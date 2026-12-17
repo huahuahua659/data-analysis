@@ -1,0 +1,151 @@
+﻿"产品编号","产品名称","产品类别","采购单价(不含税)","销售单价(不含税)","增值税率(%)"
+"PAP-001","Ramette papier A4 — Essentiel","Papeterie",3.90,6.79,20
+"PAP-002","Ramette papier A4 — Confort","Papeterie",5.07,8.12,20
+"PAP-003","Ramette papier A4 — Premium","Papeterie",6.83,10.73,20
+"PAP-004","Ramette papier A3 — Essentiel","Papeterie",7.90,11.95,20
+"PAP-005","Ramette papier A3 — Confort","Papeterie",10.27,17.38,20
+"PAP-006","Ramette papier A3 — Premium","Papeterie",13.83,23.26,20
+"PAP-007","Bloc-notes A5 — Essentiel","Papeterie",1.90,3.21,20
+"PAP-008","Bloc-notes A5 — Confort","Papeterie",2.47,3.90,20
+"PAP-009","Bloc-notes A5 — Premium","Papeterie",3.33,5.24,20
+"PAP-010","Carnet A4 — Essentiel","Papeterie",3.50,5.32,20
+"PAP-011","Carnet A4 — Confort","Papeterie",4.55,7.77,20
+"PAP-012","Carnet A4 — Premium","Papeterie",6.13,10.16,20
+"PAP-013","Enveloppes C5 par 100 — Essentiel","Papeterie",4.50,7.76,20
+"PAP-014","Enveloppes C5 par 100 — Confort","Papeterie",5.85,9.01,20
+"PAP-015","Enveloppes C5 par 100 — Premium","Papeterie",7.88,12.55,20
+"CLA-001","Classeur à levier — Essentiel","Classement",2.80,4.24,20
+"CLA-002","Classeur à levier — Confort","Classement",3.64,5.66,20
+"CLA-003","Classeur à levier — Premium","Classement",4.90,7.51,20
+"CLA-004","Chemises cartonnées par 25 — Essentiel","Classement",5.50,8.44,20
+"CLA-005","Chemises cartonnées par 25 — Confort","Classement",7.15,10.82,20
+"CLA-006","Chemises cartonnées par 25 — Premium","Classement",9.63,15.87,20
+"CLA-007","Pochettes perforées par 100 — Essentiel","Classement",3.90,6.44,20
+"CLA-008","Pochettes perforées par 100 — Confort","Classement",5.07,8.19,20
+"CLA-009","Pochettes perforées par 100 — Premium","Classement",6.83,11.22,20
+"CLA-010","Boîte d’archives — Essentiel","Classement",1.80,3.01,20
+"CLA-011","Boîte d’archives — Confort","Classement",2.34,4.06,20
+"CLA-012","Boîte d’archives — Premium","Classement",3.15,5.48,20
+"CLA-013","Trieur 12 compartiments — Essentiel","Classement",4.50,7.25,20
+"CLA-014","Trieur 12 compartiments — Confort","Classement",5.85,10.04,20
+"CLA-015","Trieur 12 compartiments — Premium","Classement",7.88,13.17,20
+"ECR-001","Stylos bille par 10 — Essentiel","Écriture",3.20,5.26,20
+"ECR-002","Stylos bille par 10 — Confort","Écriture",4.16,6.92,20
+"ECR-003","Stylos bille par 10 — Premium","Écriture",5.60,9.53,20
+"ECR-004","Marqueurs permanents par 4 — Essentiel","Écriture",3.90,6.67,20
+"ECR-005","Marqueurs permanents par 4 — Confort","Écriture",5.07,8.67,20
+"ECR-006","Marqueurs permanents par 4 — Premium","Écriture",6.83,11.30,20
+"ECR-007","Surligneurs par 6 — Essentiel","Écriture",4.20,7.03,20
+"ECR-008","Surligneurs par 6 — Confort","Écriture",5.46,9.03,20
+"ECR-009","Surligneurs par 6 — Premium","Écriture",7.35,12.41,20
+"ECR-010","Crayons graphite par 12 — Essentiel","Écriture",2.80,4.59,20
+"ECR-011","Crayons graphite par 12 — Confort","Écriture",3.64,6.31,20
+"ECR-012","Crayons graphite par 12 — Premium","Écriture",4.90,7.88,20
+"ECR-013","Feutres pour tableau par 4 — Essentiel","Écriture",4.80,7.54,20
+"ECR-014","Feutres pour tableau par 4 — Confort","Écriture",6.24,9.46,20
+"ECR-015","Feutres pour tableau par 4 — Premium","Écriture",8.40,13.85,20
+"BUR-001","Agrafeuse — Essentiel","Accessoires de bureau",5.50,9.39,20
+"BUR-002","Agrafeuse — Confort","Accessoires de bureau",7.15,12.46,20
+"BUR-003","Agrafeuse — Premium","Accessoires de bureau",9.63,15.89,20
+"BUR-004","Perforateur — Essentiel","Accessoires de bureau",6.90,11.67,20
+"BUR-005","Perforateur — Confort","Accessoires de bureau",8.97,13.83,20
+"BUR-006","Perforateur — Premium","Accessoires de bureau",12.08,19.09,20
+"BUR-007","Dévidoir de ruban adhésif — Essentiel","Accessoires de bureau",3.20,5.04,20
+"BUR-008","Dévidoir de ruban adhésif — Confort","Accessoires de bureau",4.16,7.27,20
+"BUR-009","Dévidoir de ruban adhésif — Premium","Accessoires de bureau",5.60,9.74,20
+"BUR-010","Porte-documents — Essentiel","Accessoires de bureau",8.50,13.98,20
+"BUR-011","Porte-documents — Confort","Accessoires de bureau",11.05,18.00,20
+"BUR-012","Porte-documents — Premium","Accessoires de bureau",14.88,24.48,20
+"BUR-013","Corbeille à courrier — Essentiel","Accessoires de bureau",3.90,6.71,20
+"BUR-014","Corbeille à courrier — Confort","Accessoires de bureau",5.07,7.82,20
+"BUR-015","Corbeille à courrier — Premium","Accessoires de bureau",6.83,11.52,20
+"INF-001","Clavier USB — Essentiel","Périphériques informatiques",12.00,18.89,20
+"INF-002","Clavier USB — Confort","Périphériques informatiques",15.60,24.94,20
+"INF-003","Clavier USB — Premium","Périphériques informatiques",21.00,34.17,20
+"INF-004","Souris sans fil — Essentiel","Périphériques informatiques",9.50,15.80,20
+"INF-005","Souris sans fil — Confort","Périphériques informatiques",12.35,19.50,20
+"INF-006","Souris sans fil — Premium","Périphériques informatiques",16.63,26.28,20
+"INF-007","Webcam USB — Essentiel","Périphériques informatiques",22.00,36.42,20
+"INF-008","Webcam USB — Confort","Périphériques informatiques",28.60,45.52,20
+"INF-009","Webcam USB — Premium","Périphériques informatiques",38.50,65.95,20
+"INF-010","Casque avec microphone — Essentiel","Périphériques informatiques",27.00,42.73,20
+"INF-011","Casque avec microphone — Confort","Périphériques informatiques",35.10,60.49,20
+"INF-012","Casque avec microphone — Premium","Périphériques informatiques",47.25,72.15,20
+"INF-013","Écran 24 pouces — Essentiel","Périphériques informatiques",89.00,140.41,20
+"INF-014","Écran 24 pouces — Confort","Périphériques informatiques",115.70,200.78,20
+"INF-015","Écran 24 pouces — Premium","Périphériques informatiques",155.75,258.63,20
+"CON-001","Câble USB-C 1 m — Essentiel","Connectique",2.90,4.83,20
+"CON-002","Câble USB-C 1 m — Confort","Connectique",3.77,5.99,20
+"CON-003","Câble USB-C 1 m — Premium","Connectique",5.08,8.25,20
+"CON-004","Câble HDMI 2 m — Essentiel","Connectique",3.90,6.57,20
+"CON-005","Câble HDMI 2 m — Confort","Connectique",5.07,7.99,20
+"CON-006","Câble HDMI 2 m — Premium","Connectique",6.83,11.34,20
+"CON-007","Adaptateur USB-C vers HDMI — Essentiel","Connectique",12.50,20.28,20
+"CON-008","Adaptateur USB-C vers HDMI — Confort","Connectique",16.25,26.71,20
+"CON-009","Adaptateur USB-C vers HDMI — Premium","Connectique",21.88,33.15,20
+"CON-010","Hub USB 4 ports — Essentiel","Connectique",8.50,13.89,20
+"CON-011","Hub USB 4 ports — Confort","Connectique",11.05,18.04,20
+"CON-012","Hub USB 4 ports — Premium","Connectique",14.88,25.98,20
+"CON-013","Câble réseau 3 m — Essentiel","Connectique",3.40,5.59,20
+"CON-014","Câble réseau 3 m — Confort","Connectique",4.42,6.87,20
+"CON-015","Câble réseau 3 m — Premium","Connectique",5.95,9.59,20
+"MOB-001","Bureau droit 120 cm — Essentiel","Mobilier de bureau",95.00,160.74,20
+"MOB-002","Bureau droit 120 cm — Confort","Mobilier de bureau",123.50,206.19,20
+"MOB-003","Bureau droit 120 cm — Premium","Mobilier de bureau",166.25,290.50,20
+"MOB-004","Caisson à tiroirs — Essentiel","Mobilier de bureau",65.00,111.55,20
+"MOB-005","Caisson à tiroirs — Confort","Mobilier de bureau",84.50,136.51,20
+"MOB-006","Caisson à tiroirs — Premium","Mobilier de bureau",113.75,173.15,20
+"MOB-007","Armoire basse — Essentiel","Mobilier de bureau",125.00,201.93,20
+"MOB-008","Armoire basse — Confort","Mobilier de bureau",162.50,277.49,20
+"MOB-009","Armoire basse — Premium","Mobilier de bureau",218.75,381.33,20
+"MOB-010","Chaise de réunion — Essentiel","Mobilier de bureau",39.00,64.87,20
+"MOB-011","Chaise de réunion — Confort","Mobilier de bureau",50.70,84.31,20
+"MOB-012","Chaise de réunion — Premium","Mobilier de bureau",68.25,113.90,20
+"MOB-013","Table de réunion — Essentiel","Mobilier de bureau",145.00,217.85,20
+"MOB-014","Table de réunion — Confort","Mobilier de bureau",188.50,299.18,20
+"MOB-015","Table de réunion — Premium","Mobilier de bureau",253.75,385.79,20
+"ERG-001","Support pour ordinateur portable — Essentiel","Ergonomie",18.00,28.24,20
+"ERG-002","Support pour ordinateur portable — Confort","Ergonomie",23.40,37.60,20
+"ERG-003","Support pour ordinateur portable — Premium","Ergonomie",31.50,53.06,20
+"ERG-004","Repose-pieds — Essentiel","Ergonomie",16.00,25.97,20
+"ERG-005","Repose-pieds — Confort","Ergonomie",20.80,32.03,20
+"ERG-006","Repose-pieds — Premium","Ergonomie",28.00,42.79,20
+"ERG-007","Bras pour écran — Essentiel","Ergonomie",25.00,39.57,20
+"ERG-008","Bras pour écran — Confort","Ergonomie",32.50,49.42,20
+"ERG-009","Bras pour écran — Premium","Ergonomie",43.75,66.73,20
+"ERG-010","Tapis de souris avec repose-poignet — Essentiel","Ergonomie",7.50,11.83,20
+"ERG-011","Tapis de souris avec repose-poignet — Confort","Ergonomie",9.75,16.02,20
+"ERG-012","Tapis de souris avec repose-poignet — Premium","Ergonomie",13.13,19.91,20
+"ERG-013","Lampe de bureau — Essentiel","Ergonomie",15.00,22.84,20
+"ERG-014","Lampe de bureau — Confort","Ergonomie",19.50,32.97,20
+"ERG-015","Lampe de bureau — Premium","Ergonomie",26.25,44.58,20
+"EXP-001","Cartons d’expédition par 10 — Essentiel","Emballage et expédition",12.50,20.53,20
+"EXP-002","Cartons d’expédition par 10 — Confort","Emballage et expédition",16.25,25.74,20
+"EXP-003","Cartons d’expédition par 10 — Premium","Emballage et expédition",21.88,38.09,20
+"EXP-004","Ruban d’emballage par 6 — Essentiel","Emballage et expédition",6.50,10.20,20
+"EXP-005","Ruban d’emballage par 6 — Confort","Emballage et expédition",8.45,13.49,20
+"EXP-006","Ruban d’emballage par 6 — Premium","Emballage et expédition",11.38,19.01,20
+"EXP-007","Papier bulle 10 m — Essentiel","Emballage et expédition",7.90,11.89,20
+"EXP-008","Papier bulle 10 m — Confort","Emballage et expédition",10.27,16.88,20
+"EXP-009","Papier bulle 10 m — Premium","Emballage et expédition",13.83,23.08,20
+"EXP-010","Étiquettes d’expédition par 100 — Essentiel","Emballage et expédition",5.50,8.41,20
+"EXP-011","Étiquettes d’expédition par 100 — Confort","Emballage et expédition",7.15,11.05,20
+"EXP-012","Étiquettes d’expédition par 100 — Premium","Emballage et expédition",9.63,15.69,20
+"EXP-013","Pochettes d’expédition par 50 — Essentiel","Emballage et expédition",11.50,18.96,20
+"EXP-014","Pochettes d’expédition par 50 — Confort","Emballage et expédition",14.95,24.92,20
+"EXP-015","Pochettes d’expédition par 50 — Premium","Emballage et expédition",20.13,32.52,20
+"ENT-001","Chiffons microfibres par 5 — Essentiel","Entretien du bureau",4.90,8.23,20
+"ENT-002","Chiffons microfibres par 5 — Confort","Entretien du bureau",6.37,10.78,20
+"ENT-003","Chiffons microfibres par 5 — Premium","Entretien du bureau",8.58,13.85,20
+"ENT-004","Nettoyant pour écran 250 ml — Essentiel","Entretien du bureau",3.90,6.20,20
+"ENT-005","Nettoyant pour écran 250 ml — Confort","Entretien du bureau",5.07,8.40,20
+"ENT-006","Nettoyant pour écran 250 ml — Premium","Entretien du bureau",6.83,11.68,20
+"ENT-007","Brosse pour clavier — Essentiel","Entretien du bureau",2.50,3.98,20
+"ENT-008","Brosse pour clavier — Confort","Entretien du bureau",3.25,5.15,20
+"ENT-009","Brosse pour clavier — Premium","Entretien du bureau",4.38,7.19,20
+"ENT-010","Corbeille de bureau — Essentiel","Entretien du bureau",6.50,11.00,20
+"ENT-011","Corbeille de bureau — Confort","Entretien du bureau",8.45,14.64,20
+"ENT-012","Corbeille de bureau — Premium","Entretien du bureau",11.38,17.36,20
+"ENT-013","Sacs pour corbeille par 50 — Essentiel","Entretien du bureau",4.50,6.88,20
+"ENT-014","Sacs pour corbeille par 50 — Confort","Entretien du bureau",5.85,9.02,20
+"ENT-015","Sacs pour corbeille par 50 — Premium","Entretien du bureau",7.88,12.93,20
